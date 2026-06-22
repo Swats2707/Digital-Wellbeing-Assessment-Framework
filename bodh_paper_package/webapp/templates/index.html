@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodh | Digital Awareness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4a54a;
+            --gold-light: #f0d78c;
+            --gold-dark: #b8860b;
+            --amber: #ffbf00;
+            --saffron: #ff9933;
+            --purple-deep: #2d1b4e;
+            --purple-dark: #1a0f2e;
+            --purple-light: #4a3470;
+            --cream: #faf6f0;
+            --white: #ffffff;
+            --gray: #a89ec9;
+            --gray-light: #c9c2e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--purple-dark);
+            min-height: 100vh;
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Mandala background pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(212, 165, 74, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 0% 100%, rgba(255, 153, 51, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse at 100% 100%, rgba(212, 165, 74, 0.05) 0%, transparent 40%);
+        }
+
+        /* Floating lotus petals */
+        .lotus-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            opacity: 0.4;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(135deg, rgba(212, 165, 74, 0.3), rgba(255, 153, 51, 0.1));
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatPetal 25s infinite ease-in-out;
+        }
+
+        .petal:nth-child(1) { left: 5%; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 15%; animation-delay: -5s; }
+        .petal:nth-child(3) { left: 25%; animation-delay: -10s; }
+        .petal:nth-child(4) { left: 45%; animation-delay: -15s; }
+        .petal:nth-child(5) { left: 65%; animation-delay: -8s; }
+        .petal:nth-child(6) { left: 75%; animation-delay: -12s; }
+        .petal:nth-child(7) { left: 85%; animation-delay: -18s; }
+        .petal:nth-child(8) { left: 95%; animation-delay: -3s; }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(212, 165, 74, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 2rem 5% 3rem;
+            text-align: center;
+        }
+
+        .hero-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Eye of awareness icon */
+        .eye-icon {
+            position: relative;
+            width: 100px;
+            height: 60px;
+        }
+
+        .eye-outer {
+            width: 100px;
+            height: 60px;
+            border: 3px solid var(--gold);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            animation: eyePulse 4s ease-in-out infinite;
+        }
+
+        .eye-outer::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--gold), var(--saffron));
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 165, 74, 0.5);
+        }
+
+        .eye-outer::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background: var(--purple-dark);
+            border-radius: 50%;
+        }
+
+        @keyframes eyePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 165, 74, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px 10px rgba(212, 165, 74, 0.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--cream);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray-light);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 2.5rem auto;
+        }
+
+        /* Age Group Cards */
+        .age-groups {
+            padding: 1rem 5% 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.25rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .age-card {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.8), rgba(26, 15, 46, 0.9));
+            border: 1px solid rgba(212, 165, 74, 0.15);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .age-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .age-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 165, 74, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(212, 165, 74, 0.2);
+        }
+
+        .age-card:hover::before {
+            opacity: 1;
+        }
+
+        .age-card .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.25rem;
+            background: linear-gradient(135deg, rgba(212, 165, 74, 0.15), rgba(255, 153, 51, 0.1));
+            border: 1px solid rgba(212, 165, 74, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: all 0.4s ease;
+        }
+
+        .age-card:hover .icon {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(212, 165, 74, 0.3);
+        }
+
+        .age-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        .age-card .age-range {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.75rem;
+            margin-bottom: 0.75rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .age-card p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+
+        .age-card .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--purple-dark);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .age-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px -8px rgba(212, 165, 74, 0.5);
+        }
+
+        .age-card .btn i {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .age-card:hover .btn i {
+            transform: translateX(3px);
+        }
+
+        /* Footer quote */
+        .footer-quote {
+            text-align: center;
+            padding: 2rem 5% 3rem;
+            color: var(--gray);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        .footer-quote span {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="lotus-bg">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <nav>
+        <div class="logo">बोध</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-icon">
+            <div class="eye-icon">
+                <div class="eye-outer"></div>
+            </div>
+        </div>
+        <h1>Bodh<span>Digital Awareness</span></h1>
+        <p>Awaken to your digital habits. Understand how your screen time influences your mental wellbeing.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="age-groups">
+        <div class="section-header">
+            <h2>Begin Your Journey</h2>
+        </div>
+
+        <div class="cards-grid">
+            <div class="age-card" onclick="window.location.href='/assess/8-17'">
+                <div class="icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Young Minds</h3>
+                <div class="age-range">8-17</div>
+                <p>Screen habits, play time & behavioral patterns</p>
+                <a href="/assess/8-17" class="btn">
+                    Begin <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="age-card" onclick="window.location.href='/assess/18-25'">
+                <div class="icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <h3>Emerging</h3>
+                <div class="age-range">18-25</div>
+                <p>Digital balance, mental clarity & lifestyle</p>
+                <a href="/assess/18-25" class="btn">
+                    Begin <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="age-card" onclick="window.location.href='/assess/25-40'">
+                <div class="icon">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3>Thriving</h3>
+                <div class="age-range">25-40</div>
+                <p>Work-life harmony, stress & wellness</p>
+                <a href="/assess/25-40" class="btn">
+                    Begin <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="age-card" onclick="window.location.href='/assess/40+'">
+                <div class="icon">
+                    <i class="fas fa-yin-yang"></i>
+                </div>
+                <h3>Seasoned</h3>
+                <div class="age-range">40+</div>
+                <p>Life balance, mindfulness & wellbeing</p>
+                <a href="/assess/40+" class="btn">
+                    Begin <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-quote">
+        <span>"</span> Awareness is the first step toward transformation <span>"</span>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ age_group_name }} | Bodh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --gold: #d4a54a;
+            --gold-light: #f0d78c;
+            --gold-dark: #b8860b;
+            --saffron: #ff9933;
+            --purple-deep: #2d1b4e;
+            --purple-dark: #1a0f2e;
+            --purple-light: #4a3470;
+            --cream: #faf6f0;
+            --white: #ffffff;
+            --gray: #a89ec9;
+            --gray-light: #c9c2e0;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --danger: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--purple-dark);
+            min-height: 100vh;
+            color: var(--white);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(212, 165, 74, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(255, 153, 51, 0.05) 0%, transparent 40%);
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1.25rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            color: var(--gold);
+        }
+
+        /* Container */
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 1rem 5% 3rem;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--cream);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            background: rgba(212, 165, 74, 0.1);
+            border-radius: 10px;
+            height: 6px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar .progress {
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.6), rgba(26, 15, 46, 0.8));
+            border: 1px solid rgba(212, 165, 74, 0.12);
+            border-radius: 20px;
+            padding: 1.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--cream);
+        }
+
+        .form-section h3 i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        /* Form Groups */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(26, 15, 46, 0.6);
+            border: 1px solid rgba(212, 165, 74, 0.15);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 165, 74, 0.15);
+        }
+
+        .form-group select option {
+            background: var(--purple-dark);
+        }
+
+        /* Slider */
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .slider-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--gray-light);
+        }
+
+        .slider-group .value {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--purple-dark);
+            padding: 0.2rem 0.6rem;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .slider-group input[type="range"] {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: rgba(212, 165, 74, 0.15);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--gold), var(--saffron));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(212, 165, 74, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .slider-group input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            border: none;
+            border-radius: 14px;
+            color: var(--purple-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -10px rgba(212, 165, 74, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top-color: var(--purple-dark);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .submit-btn.loading .spinner { display: block; }
+        .submit-btn.loading .btn-text { display: none; }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Results Section */
+        .results-section {
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .form-container.hidden {
+            display: none;
+        }
+
+        /* Risk Gauge */
+        .risk-gauge-container {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.6), rgba(26, 15, 46, 0.8));
+            border: 1px solid rgba(212, 165, 74, 0.12);
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .risk-gauge {
+            position: relative;
+            width: 220px;
+            height: 110px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .gauge-bg {
+            position: absolute;
+            width: 220px;
+            height: 110px;
+            border-radius: 110px 110px 0 0;
+            background: conic-gradient(
+                from 180deg,
+                var(--success) 0deg,
+                var(--warning) 90deg,
+                var(--danger) 180deg
+            );
+            overflow: hidden;
+        }
+
+        .gauge-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 22px;
+            right: 22px;
+            height: 88px;
+            background: var(--purple-dark);
+            border-radius: 88px 88px 0 0;
+        }
+
+        .gauge-needle {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 80px;
+            background: var(--gold);
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(-90deg);
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 3px;
+            z-index: 10;
+        }
+
+        .gauge-center {
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            z-index: 11;
+        }
+
+        .risk-level {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .risk-level.low { color: var(--success); }
+        .risk-level.moderate { color: var(--warning); }
+        .risk-level.high { color: var(--danger); }
+
+        .risk-score {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Insights Grid */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .insight-card {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.5), rgba(26, 15, 46, 0.7));
+            border: 1px solid rgba(212, 165, 74, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem;
+        }
+
+        .insight-card .label {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .insight-card .value {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.25rem;
+        }
+
+        .insight-card .interpretation {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .interpretation.normal, .interpretation.healthy, .interpretation.good {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+        }
+
+        .interpretation.elevated, .interpretation.high, .interpretation.concerning, .interpretation.low {
+            background: rgba(248, 113, 113, 0.15);
+            color: var(--danger);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.5), rgba(26, 15, 46, 0.7));
+            border: 1px solid rgba(212, 165, 74, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container h3 {
+            margin-bottom: 1rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: var(--cream);
+            font-size: 1.1rem;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 280px;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: linear-gradient(145deg, rgba(45, 27, 78, 0.5), rgba(26, 15, 46, 0.7));
+            border: 1px solid rgba(212, 165, 74, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .recommendations h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: var(--cream);
+        }
+
+        .recommendations h3 i {
+            color: var(--gold);
+        }
+
+        .recommendations ul {
+            list-style: none;
+        }
+
+        .recommendations li {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: rgba(26, 15, 46, 0.5);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--gray-light);
+            border-left: 3px solid var(--gold);
+        }
+
+        .recommendations li.severity-high {
+            border-left-color: var(--danger);
+            background: rgba(248, 113, 113, 0.08);
+        }
+
+        .recommendations li.severity-moderate {
+            border-left-color: var(--warning);
+            background: rgba(251, 191, 36, 0.08);
+        }
+
+        .recommendations li.severity-info {
+            border-left-color: var(--success);
+            background: rgba(74, 222, 128, 0.08);
+        }
+
+        .rec-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .rec-category {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gold);
+        }
+
+        .rec-severity {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .rec-severity.high {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--danger);
+        }
+
+        .rec-severity.moderate {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning);
+        }
+
+        .rec-severity.info {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success);
+        }
+
+        .rec-text {
+            line-height: 1.6;
+        }
+
+        .rec-summary {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: rgba(212, 165, 74, 0.1);
+            border-radius: 10px;
+            font-size: 0.85rem;
+        }
+
+        .rec-summary-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .rec-summary-item i {
+            font-size: 0.75rem;
+        }
+
+        .rec-summary-item.high { color: var(--danger); }
+        .rec-summary-item.moderate { color: var(--warning); }
+
+        .recommendations li i {
+            color: var(--gold);
+            margin-top: 0.15rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.9rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            border: none;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: var(--purple-dark);
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            border: 1px solid rgba(212, 165, 74, 0.3);
+            color: var(--gold);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .page-header h1 { font-size: 1.75rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .insights-grid { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="logo" onclick="window.location.href='/'">बोध</a>
+        <a class="back-btn" onclick="window.location.href='/'">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>{{ age_group_name }}</h1>
+            <p>Answer honestly for accurate insights</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <!-- Assessment Form -->
+        <form id="assessmentForm" class="form-container">
+            <input type="hidden" name="age_group" value="{{ age_group }}">
+
+            <!-- Basic Info -->
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Basic Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        {% if age_group == '8-17' %}
+                        <input type="number" id="age" name="age" min="8" max="17" required placeholder="8-17">
+                        {% elif age_group == '18-25' %}
+                        <input type="number" id="age" name="age" min="18" max="25" required placeholder="18-25">
+                        {% elif age_group == '25-40' %}
+                        <input type="number" id="age" name="age" min="25" max="40" required placeholder="25-40">
+                        {% else %}
+                        <input type="number" id="age" name="age" min="40" max="120" required placeholder="40+">
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Habits -->
+            <div class="form-section">
+                <h3><i class="fas fa-mobile-alt"></i> Digital Habits</h3>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Daily Screen Time</span>
+                        <span class="value" id="screenTimeValue">4 hrs</span>
+                    </label>
+                    <input type="range" id="screen_time" name="screen_time" min="0" max="16" step="0.5" value="4">
+                    <div class="slider-labels">
+                        <span>0 hrs</span>
+                        <span>16+ hrs</span>
+                    </div>
+                </div>
+
+                {% if age_group == '8-17' %}
+                <div class="slider-group">
+                    <label>
+                        <span>Outdoor Play Time</span>
+                        <span class="value" id="outdoorValue">2 hrs</span>
+                    </label>
+                    <input type="range" id="outdoor_play" name="outdoor_play" min="0" max="8" step="0.5" value="2">
+                    <div class="slider-labels">
+                        <span>0 hrs</span>
+                        <span>8+ hrs</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Educational Content</span>
+                        <span class="value" id="eduValue">30%</span>
+                    </label>
+                    <input type="range" id="educational_ratio" name="educational_ratio" min="0" max="1" step="0.1" value="0.3">
+                    <div class="slider-labels">
+                        <span>0%</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="slider-group">
+                    <label>
+                        <span>Mindfulness Practice</span>
+                        <span class="value" id="mindfulnessValue">15 min</span>
+                    </label>
+                    <input type="range" id="mindfulness" name="mindfulness" min="0" max="120" step="5" value="15">
+                    <div class="slider-labels">
+                        <span>0 min</span>
+                        <span>120 min</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if age_group == '40+' %}
+                <div class="slider-group">
+                    <label>
+                        <span>Work-Life Balance</span>
+                        <span class="value" id="wlbValue">5/10</span>
+                    </label>
+                    <input type="range" id="work_life_balance" name="work_life_balance" min="1" max="10" step="1" value="5">
+                    <div class="slider-labels">
+                        <span>Poor</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Stress Level</span>
+                        <span class="value" id="stressValue">5/10</span>
+                    </label>
+                    <input type="range" id="stress" name="stress" min="1" max="10" step="1" value="5">
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Mental Health -->
+            <div class="form-section">
+                <h3><i class="fas fa-heart"></i> Wellbeing Indicators</h3>
+
+                {% if age_group == '8-17' %}
+                <div class="slider-group">
+                    <label>
+                        <span>Attention Difficulties (PSC-9)</span>
+                        <span class="value" id="attentionValue">3/6</span>
+                    </label>
+                    <input type="range" id="attention" name="attention" min="0" max="6" step="1" value="3">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Internalizing - withdrawal, sadness (PSC-9)</span>
+                        <span class="value" id="internalizingValue">3/6</span>
+                    </label>
+                    <input type="range" id="internalizing" name="internalizing" min="0" max="6" step="1" value="3">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Externalizing - aggression (PSC-9)</span>
+                        <span class="value" id="externalizingValue">3/6</span>
+                    </label>
+                    <input type="range" id="externalizing" name="externalizing" min="0" max="6" step="1" value="3">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Anxiety Level (SCAS-5)</span>
+                        <span class="value" id="anxietyValue">7/15</span>
+                    </label>
+                    <input type="range" id="anxiety" name="anxiety" min="0" max="15" step="1" value="7">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="slider-group">
+                    <label>
+                        <span>Anxiety Level (PHQ-4)</span>
+                        <span class="value" id="anxietyValue">3/6</span>
+                    </label>
+                    <input type="range" id="anxiety" name="anxiety" min="0" max="6" step="1" value="3">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Depression Level (PHQ-4)</span>
+                        <span class="value" id="depressionValue">3/6</span>
+                    </label>
+                    <input type="range" id="depression" name="depression" min="0" max="6" step="1" value="3">
+                    <div class="slider-labels">
+                        <span>None</span>
+                        <span>Severe</span>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <label>
+                        <span>Overall Mental Wellbeing</span>
+                        <span class="value" id="mentalHealthValue">50/100</span>
+                    </label>
+                    <input type="range" id="mental_health" name="mental_health" min="0" max="100" step="5" value="50">
+                    <div class="slider-labels">
+                        <span>Poor</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text"><i class="fas fa-eye"></i> Reveal Insights</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="risk-gauge-container">
+                <div class="risk-gauge">
+                    <div class="gauge-bg"></div>
+                    <div class="gauge-needle" id="gaugeNeedle"></div>
+                    <div class="gauge-center"></div>
+                </div>
+                <div class="risk-level" id="riskLevel">-</div>
+                <div class="risk-score" id="riskScore">Awareness Score: -</div>
+            </div>
+
+            <div class="insights-grid" id="insightsGrid"></div>
+
+            <div class="chart-container">
+                <h3><i class="fas fa-chart-line"></i> Awareness Breakdown</h3>
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="recommendations">
+                <h3><i class="fas fa-lightbulb"></i> Path Forward</h3>
+                <ul id="recommendationsList"></ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn secondary" onclick="resetAssessment()">
+                    <i class="fas fa-redo"></i> New Assessment
+                </button>
+                <button class="action-btn primary" onclick="window.location.href='/'">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sliders = {
+            'screen_time': { el: 'screenTimeValue', suffix: ' hrs' },
+            'outdoor_play': { el: 'outdoorValue', suffix: ' hrs' },
+            'educational_ratio': { el: 'eduValue', suffix: '%', multiply: 100 },
+            'mindfulness': { el: 'mindfulnessValue', suffix: ' min' },
+            'work_life_balance': { el: 'wlbValue', suffix: '/10' },
+            'stress': { el: 'stressValue', suffix: '/10' },
+            'attention': { el: 'attentionValue', suffix: '/6' },
+            'internalizing': { el: 'internalizingValue', suffix: '/6' },
+            'externalizing': { el: 'externalizingValue', suffix: '/6' },
+            'anxiety': { el: 'anxietyValue', suffix: '/{{ "15" if age_group == "8-17" else "6" }}' },
+            'depression': { el: 'depressionValue', suffix: '/6' },
+            'mental_health': { el: 'mentalHealthValue', suffix: '/100' }
+        };
+
+        Object.keys(sliders).forEach(id => {
+            const slider = document.getElementById(id);
+            if (slider) {
+                slider.addEventListener('input', function() {
+                    const config = sliders[id];
+                    const el = document.getElementById(config.el);
+                    if (el) {
+                        let value = this.value;
+                        if (config.multiply) value = Math.round(value * config.multiply);
+                        el.textContent = value + config.suffix;
+                    }
+                    updateProgress();
+                });
+            }
+        });
+
+        function updateProgress() {
+            const form = document.getElementById('assessmentForm');
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            let filled = 0;
+            inputs.forEach(input => { if (input.value) filled++; });
+            document.getElementById('progress').style.width = (filled / inputs.length * 100) + '%';
+        }
+
+        document.getElementById('assessmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const response = await fetch('/api/assess', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) showResults(result);
+                else alert('Error: ' + result.error);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showResults(data) {
+            document.querySelector('.form-container').classList.add('hidden');
+            document.getElementById('resultsSection').classList.add('show');
+
+            const riskLevel = document.getElementById('riskLevel');
+            riskLevel.textContent = data.risk_level;
+            riskLevel.className = 'risk-level ' + data.risk_level.toLowerCase();
+            document.getElementById('riskScore').textContent = `Awareness Score: ${data.risk_score}/100`;
+
+            const needleAngle = (data.risk_score / 100) * 180 - 90;
+            setTimeout(() => {
+                document.getElementById('gaugeNeedle').style.transform = `translateX(-50%) rotate(${needleAngle}deg)`;
+            }, 100);
+
+            document.getElementById('insightsGrid').innerHTML = data.key_insights.map(insight => `
+                <div class="insight-card">
+                    <div class="label">${insight.label}</div>
+                    <div class="value">${insight.value}</div>
+                    <span class="interpretation ${insight.interpretation.toLowerCase().replace(' ', '-')}">${insight.interpretation}</span>
+                </div>
+            `).join('');
+
+            createRadarChart(data.feature_breakdown);
+
+            // Render personalized recommendations
+            const recSummary = data.recommendation_summary || {};
+            let summaryHtml = '';
+            if (recSummary.high_priority_count > 0 || recSummary.moderate_priority_count > 0) {
+                summaryHtml = `
+                    <div class="rec-summary">
+                        ${recSummary.high_priority_count > 0 ? `<span class="rec-summary-item high"><i class="fas fa-exclamation-circle"></i> ${recSummary.high_priority_count} Priority</span>` : ''}
+                        ${recSummary.moderate_priority_count > 0 ? `<span class="rec-summary-item moderate"><i class="fas fa-info-circle"></i> ${recSummary.moderate_priority_count} Moderate</span>` : ''}
+                        <span class="rec-summary-item"><i class="fas fa-bullseye"></i> Focus: ${recSummary.primary_concern || 'General'}</span>
+                    </div>
+                `;
+            }
+
+            const recsHtml = data.recommendations.map(rec => {
+                // Handle both old format (string) and new format (object)
+                if (typeof rec === 'string') {
+                    return `<li><i class="fas fa-arrow-right"></i> <span class="rec-text">${rec}</span></li>`;
+                }
+                return `
+                    <li class="severity-${rec.severity}">
+                        <div class="rec-header">
+                            <span class="rec-category"><i class="fas fa-tag"></i> ${rec.category}</span>
+                            <span class="rec-severity ${rec.severity}">${rec.severity}</span>
+                        </div>
+                        <div class="rec-text">${rec.text}</div>
+                    </li>
+                `;
+            }).join('');
+
+            document.getElementById('recommendationsList').innerHTML = summaryHtml + recsHtml;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function createRadarChart(breakdown) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (window.radarChartInstance) window.radarChartInstance.destroy();
+
+            window.radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: Object.keys(breakdown),
+                    datasets: [{
+                        label: 'Risk Factors',
+                        data: Object.values(breakdown),
+                        fill: true,
+                        backgroundColor: 'rgba(212, 165, 74, 0.15)',
+                        borderColor: 'rgba(212, 165, 74, 0.8)',
+                        pointBackgroundColor: 'rgba(212, 165, 74, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(212, 165, 74, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(212, 165, 74, 0.1)' },
+                            grid: { color: 'rgba(212, 165, 74, 0.1)' },
+                            pointLabels: { color: 'rgba(200, 194, 224, 0.9)', font: { size: 11 } },
+                            ticks: { display: false },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function resetAssessment() {
+            document.getElementById('assessmentForm').reset();
+            document.querySelector('.form-container').classList.remove('hidden');
+            document.getElementById('resultsSection').classList.remove('show');
+            document.getElementById('progress').style.width = '0%';
+            document.getElementById('gaugeNeedle').style.transform = 'translateX(-50%) rotate(-90deg)';
+            Object.keys(sliders).forEach(id => {
+                const slider = document.getElementById(id);
+                if (slider) slider.dispatchEvent(new Event('input'));
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>

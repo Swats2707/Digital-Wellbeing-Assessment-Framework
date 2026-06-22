@@ -1,0 +1,59 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.env
+env/
+venv/
+venv.bak/
+ENV/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Logs
+*.log
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Compiled extensions
+*.so
+*.pyd
+
+# Node
+node_modules/
+
+# Project artifacts (generated)
+results/
+models/
+# If you track results or models in the repo, remove the above lines.
+
+# SQLite
+*.sqlite3
